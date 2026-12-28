@@ -1,0 +1,9 @@
+{
+  "name": "holdshort",
+  "version": "0.1.0",
+  "description": "HOLDSHORT: a browser air traffic control simulator and academy (Ground 121.9 / Tower 119.9)",
+  "scripts": { "start": "node scripts/serve.js", "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}

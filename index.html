@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05090d">
+<title>HOLDSHORT: ATC Academy and Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <div class="home-card">
+      <div class="logo">HOLD<b>SHORT</b></div>
+      <p class="tag">Air traffic control simulator. Be the voice of the tower.</p>
+      <div class="home-btns">
+        <button class="big primary" data-go="newgame">New game</button>
+        <button class="big" data-go="academy">Academy <span id="acadProgress" class="chip"></span></button>
+        <button class="big ghost" id="btnHow">How to play</button>
+      </div>
+      <p class="fine">Fictional airport: Harlow Meridian (HMI). Not for real-world training or navigation. Voice works best in Chrome or Edge over https or localhost.</p>
+    </div>
+  </section>
+
+  <!-- NEW GAME -->
+  <section id="newgame" class="screen hidden">
+    <div class="panel-page">
+      <header class="page-head"><button class="back" data-go="home">&larr; Back</button><h2>New game</h2></header>
+      <div class="field"><h3>Your position</h3>
+        <div class="cards" id="roleCards">
+          <button class="card" data-role="GROUND"><b>Ground</b><span>121.9 · gates and taxiways</span><em>An AI Tower clears takeoffs and landings.</em></button>
+          <button class="card" data-role="TOWER"><b>Tower</b><span>119.9 · runway and sky</span><em>An AI Ground handles pushback and taxi.</em></button>
+          <button class="card" data-role="BOTH"><b>Ground + Tower</b><span>switch any time</span><em>You run everything. Hardest.</em></button>
+        </div>
+      </div>
+      <div class="field"><h3>Difficulty</h3>
+        <div class="chips" id="diffChips"></div>
+        <p class="fine" id="diffDesc"></p>
+      </div>
+      <div class="field"><h3>Traffic and rules</h3><div id="ngSettings"></div></div>
+      <button class="big primary" id="btnStart">Start shift</button>
+    </div>
+  </section>
+
+  <!-- ACADEMY -->
+  <section id="academy" class="screen hidden">
+    <div class="panel-page">
+      <header class="page-head"><button class="back" id="acadBack">&larr; Back</button><h2 id="acadTitle">Academy</h2></header>
+      <div id="acadBody"></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen hidden">
+    <header id="hud">
+      <div class="hud-left"><span class="logo sm">HOLD<b>SHORT</b></span><button id="btnAtis" class="atis" title="ATIS">RWY <b id="hRwy">09</b></button></div>
+      <div class="hud-mid"><span class="stat">Score <b id="hScore">0</b></span><span class="stat">Left <b id="hTime">0:00</b></span><span class="stat">Incidents <b id="hInc">○○○</b></span></div>
+      <div class="hud-right"><button id="btnPause" title="Pause">❚❚</button><button id="btnSettings" title="Settings">⚙</button><button id="btnQuit" title="Quit">✕</button></div>
+    </header>
+    <div id="stage">
+      <canvas id="map"></canvas>
+      <div id="mapBtns">
+        <button id="b3d" title="2D radar / 3D view">3D</button><button id="bZin">+</button><button id="bZout">−</button><button id="bRotL" title="Rotate">⟲</button><button id="bRotR" title="Rotate">⟳</button><button id="bLabels" title="Labels">Aa</button>
+      </div>
+      <div id="speedBtns"><button data-speed="3" class="on">1×</button><button data-speed="6">2×</button><button data-speed="9">3×</button></div>
+      <div id="alertBar" class="hidden"></div>
+    </div>
+    <aside id="side">
+      <div id="selCard" class="sel empty">Tap an aircraft on the map or in the list.</div>
+      <div class="tabs"><button data-tab="traffic" class="on">Traffic <span id="reqCount" class="chip warn hidden"></span></button><button data-tab="radio">Radio log</button><button data-tab="gates">Gates</button></div>
+      <div id="tabTraffic" class="tabbody"></div>
+      <div id="tabRadio" class="tabbody hidden"></div>
+      <div id="tabGates" class="tabbody hidden"></div>
+    </aside>
+    <footer id="ptt">
+      <div id="role"><span id="roleLabel">YOU: TOWER</span><span id="atisText"></span></div>
+      <div class="ptt-row">
+        <button id="fGround" class="freq"><b>GROUND</b><span>121.9</span><i class="dot hidden" id="uGround"></i></button>
+        <button id="pttBtn" class="ptt" aria-label="Hold to talk"><span class="mic">🎙</span><span class="lbl">HOLD TO TALK</span></button>
+        <button id="fTower" class="freq"><b>TOWER</b><span>119.9</span><i class="dot hidden" id="uTower"></i></button>
+      </div>
+      <div id="heard" class="heard">Hold the button (or the space bar) and speak. Start with the callsign.</div>
+      <form id="typeForm" autocomplete="off"><input id="typeIn" placeholder="…or type a command and press Enter" aria-label="Type a command"><button type="submit">Send</button></form>
+    </footer>
+  </section>
+
+  <!-- OVERLAYS -->
+  <div id="drawer" class="drawer hidden"><div class="drawer-in"><header class="page-head"><h2>Settings</h2><button id="drawerClose" class="back">Close</button></header><div id="liveSettings"></div></div></div>
+  <div id="modal" class="modal hidden"><div class="modal-in" id="modalBody"></div></div>
+  <div id="over" class="modal hidden"><div class="modal-in" id="overBody"></div></div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/radio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/academy.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
